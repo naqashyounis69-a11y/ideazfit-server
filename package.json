@@ -5,7 +5,8 @@
   "description": "Ideaz Fit account server — zero external dependencies",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test test-server.js"
   },
   "engines": {
     "node": ">=18"

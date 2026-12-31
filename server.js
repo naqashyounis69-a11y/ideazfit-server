@@ -24,7 +24,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = process.env.PORT || 8787;
-const DATA_DIR = path.join(__dirname, 'data');
+// Data dir override lets tests run against an isolated temp store
+// (production behaviour unchanged: defaults to server/data/).
+const DATA_DIR = process.env.IDEAZFIT_DATA_DIR || path.join(__dirname, 'data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
 const MAX_BODY = 8 * 1024 * 1024; // 8 MB blob cap
